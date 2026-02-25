@@ -1,6 +1,6 @@
 module github.com/timlinux/little-boxes
 
-go 1.25.6
+go 1.21
 
 require (
 	github.com/charmbracelet/bubbletea v1.2.4
