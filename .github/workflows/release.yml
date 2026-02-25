@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            goos: linux
+            goarch: amd64
+            suffix: linux-amd64
+          - os: macos-latest
+            goos: darwin
+            goarch: amd64
+            suffix: darwin-amd64
+          - os: macos-latest
+            goos: darwin
+            goarch: arm64
+            suffix: darwin-arm64
+          - os: windows-latest
+            goos: windows
+            goarch: amd64
+            suffix: windows-amd64.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev
+
+      - name: Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          go build -ldflags="-s -w" -o little-boxes-${{ matrix.suffix }} .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: little-boxes-${{ matrix.suffix }}
+          path: little-boxes-${{ matrix.suffix }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List artifacts
+        run: ls -la dist/
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            ## Little Boxes ${{ github.ref_name }}
+
+            A competitive star-collecting game for two players with beautiful braille terminal graphics.
+
+            ### Downloads
+
+            | Platform | File |
+            |----------|------|
+            | Linux (x64) | `little-boxes-linux-amd64` |
+            | macOS (Intel) | `little-boxes-darwin-amd64` |
+            | macOS (Apple Silicon) | `little-boxes-darwin-arm64` |
+            | Windows (x64) | `little-boxes-windows-amd64.exe` |
+
+            ### Installation
+
+            **Linux:**
+            ```bash
+            chmod +x little-boxes-linux-amd64
+            ./little-boxes-linux-amd64
+            ```
+
+            **macOS:** The binaries are unsigned. See the [installation guide](https://timlinux.github.io/little-boxes-go/getting-started/installation/) for instructions on running unsigned apps.
+
+            **Windows:** You may see a SmartScreen warning. Click "More info" then "Run anyway".
+
+            ### What's New
+
+            See the [changelog](https://timlinux.github.io/little-boxes-go/about/changelog/) for details.
