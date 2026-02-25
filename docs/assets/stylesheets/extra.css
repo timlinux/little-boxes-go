@@ -1,0 +1,91 @@
+/* Little Boxes custom styles */
+
+:root {
+  --md-primary-fg-color: #FFB300;
+  --md-primary-fg-color--light: #FFD54F;
+  --md-primary-fg-color--dark: #FF8F00;
+  --md-accent-fg-color: #FFEB3B;
+}
+
+/* Hero section styling */
+.md-typeset .hero {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.md-typeset .hero img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Screenshot gallery */
+.md-typeset .screenshot-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.md-typeset .screenshot-gallery img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.md-typeset .screenshot-gallery img:hover {
+  transform: scale(1.02);
+}
+
+/* Feature cards */
+.md-typeset .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.md-typeset .feature-card {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .feature-card h3 {
+  margin-top: 0;
+  color: var(--md-primary-fg-color);
+}
+
+/* Star icon styling */
+.md-typeset .star-icon {
+  color: var(--md-primary-fg-color);
+}
+
+/* Controls table */
+.md-typeset .controls-table {
+  margin: 1rem 0;
+}
+
+.md-typeset .controls-table th {
+  background: var(--md-primary-fg-color);
+  color: black;
+}
+
+/* Sponsor button styling */
+.md-typeset .sponsor-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #ea4aaa, #ff6b6b);
+  color: white !important;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .sponsor-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 74, 170, 0.4);
+}

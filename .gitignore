@@ -1,0 +1,51 @@
+# Binaries
+little-boxes
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of go coverage tool
+*.out
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node modules
+web/node_modules/
+web/dist/
+web/build/
+
+# Log files
+PROMPT.log
+*.log
+
+# PID files
+*.pid
+
+# Config
+.env
+.env.local
+
+# Stats
+stats.json
+
+# MkDocs
+site/
+
+# Nix
+result
+result-*
+
+# Screenshots (temporary debugging screenshots)
+screenshots/
