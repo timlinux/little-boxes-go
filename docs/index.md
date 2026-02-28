@@ -99,5 +99,7 @@ Little Boxes is **free and open source**, built with love during nights and week
 ---
 
 <p align="center">
-  Made with :heart: for gamers everywhere
+  Made with :heart: by <a href="https://kartoza.com">Kartoza</a> |
+  <a href="https://github.com/sponsors/timlinux">Donate!</a> |
+  <a href="https://github.com/timlinux/little-boxes-go">GitHub</a>
 </p>

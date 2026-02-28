@@ -1,11 +1,27 @@
 package frontend
 
 import (
+	"os/exec"
+	"runtime"
 	"strings"
 
 	"github.com/common-nighthawk/go-figure"
 	"github.com/gdamore/tcell/v2"
 )
+
+// openURL opens a URL in the default browser
+func openURL(url string) error {
+	var cmd *exec.Cmd
+	switch runtime.GOOS {
+	case "darwin":
+		cmd = exec.Command("open", url)
+	case "windows":
+		cmd = exec.Command("rundll32", "url.dll,FileProtocolHandler", url)
+	default: // linux, freebsd, etc.
+		cmd = exec.Command("xdg-open", url)
+	}
+	return cmd.Start()
+}
 
 func (ui *TcellUI) handleKeyEvent(ev *tcell.EventKey) {
 	switch ui.currentScreen {
@@ -46,13 +62,19 @@ func (ui *TcellUI) handleMenuKeys(ev *tcell.EventKey) {
 		}
 	case tcell.KeyRune:
 		switch ev.Rune() {
-		case 'q':
+		case 'q', 'Q':
 			ui.running = false
-		case 'k':
-			if ui.menuIndex > 0 {
-				ui.menuIndex--
-			}
-		case 'j':
+		case 'k', 'K':
+			// K opens Kartoza website
+			openURL("https://kartoza.com")
+		case 'd', 'D':
+			// D opens donation/sponsor page
+			openURL("https://github.com/sponsors/timlinux")
+		case 'g', 'G':
+			// G opens GitHub repository
+			openURL("https://github.com/timlinux/little-boxes-go")
+		case 'j', 'J':
+			// Navigate down (vim-style)
 			if ui.menuIndex < len(ui.menuItems)-1 {
 				ui.menuIndex++
 			}

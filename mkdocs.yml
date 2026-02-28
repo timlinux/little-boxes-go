@@ -49,11 +49,19 @@ theme:
 plugins:
   - search
 
+copyright: Made with &#128151; by <a href="https://kartoza.com" target="_blank" rel="noopener">Kartoza</a> | <a href="https://github.com/sponsors/timlinux" target="_blank" rel="noopener">Donate!</a> | <a href="https://github.com/timlinux/little-boxes-go" target="_blank" rel="noopener">GitHub</a>
+
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/timlinux/little-boxes-go
       name: Little Boxes on GitHub
+    - icon: fontawesome/solid/heart
+      link: https://github.com/sponsors/timlinux
+      name: Sponsor this project
+    - icon: fontawesome/solid/globe
+      link: https://kartoza.com
+      name: Kartoza
   generator: false
 
 extra_css:

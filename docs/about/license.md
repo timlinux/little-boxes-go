@@ -101,3 +101,11 @@ By contributing to Little Boxes, you agree that your contributions will be licen
 ## Questions
 
 If you have questions about the license or how you can use Little Boxes, please open an issue on [GitHub](https://github.com/timlinux/little-boxes-go/issues).
+
+---
+
+<p align="center">
+  Made with :heart: by <a href="https://kartoza.com">Kartoza</a> |
+  <a href="https://github.com/sponsors/timlinux">Donate!</a> |
+  <a href="https://github.com/timlinux/little-boxes-go">GitHub</a>
+</p>

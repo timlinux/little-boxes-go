@@ -158,9 +158,11 @@ go build -o little-boxes .
 | A | ← | Move Left |
 | D | → | Move Right |
 
-**Menu Navigation:** Arrow keys or J/K, Enter or Click to select
+**Menu Navigation:** Arrow keys, Enter or Click to select
 
 **ESC** - Return to menu | **Q** - Quit game
+
+**Footer Links:** **K** - Kartoza | **D** - Donate | **G** - GitHub
 
 ### Game Modes
 
@@ -334,6 +336,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 ---
 
 <p align="center">
-  Made with love for gamers everywhere<br>
-  <sub>If you love it too, <a href="https://github.com/sponsors/timlinux">show some support</a></sub>
+  Made with 💗 by <a href="https://kartoza.com">Kartoza</a> |
+  <a href="https://github.com/sponsors/timlinux">Donate!</a> |
+  <a href="https://github.com/timlinux/little-boxes-go">GitHub</a>
 </p>

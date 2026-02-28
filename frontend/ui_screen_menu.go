@@ -36,32 +36,36 @@ func (ui *TcellUI) renderMenu() {
 		canvas.DrawStar(pos.x, pos.y, 6, 3)
 	}
 
-	// Draw menu selection indicators using braille
-	menuY := boxesY + 24
-	menuItemHeight := 12
+	// Calculate menu text position first (this is the source of truth)
+	menuTextY := h/2 + 2
+	menuItemSpacing := 2 // cells between menu items
 
+	// Convert text cell positions to subcell coordinates for braille selection box
+	// Each terminal cell is 2 subcells wide and 4 subcells tall
 	for i := range ui.menuItems {
-		itemY := menuY + i*menuItemHeight
+		textCellY := menuTextY + i*menuItemSpacing
+		// Convert cell Y to subcell Y (multiply by 4 for braille subcells)
+		itemSubY := textCellY * 4
 
 		if i == ui.menuIndex {
-			// Draw selection box/highlight
-			boxLeft := subW/2 - 30
-			boxRight := subW/2 + 30
-			canvas.DrawRectOutline(boxLeft, itemY-2, boxRight, itemY+10)
+			// Draw selection box/highlight around the text position
+			boxLeft := subW/2 - 50
+			boxRight := subW/2 + 50
+			canvas.DrawRectOutline(boxLeft, itemSubY-2, boxRight, itemSubY+6)
 
 			// Draw arrow indicators
 			// Left arrow
-			canvas.DrawLine(boxLeft-8, itemY+4, boxLeft-2, itemY+4)
-			canvas.DrawLine(boxLeft-2, itemY+4, boxLeft-5, itemY+1)
-			canvas.DrawLine(boxLeft-2, itemY+4, boxLeft-5, itemY+7)
+			canvas.DrawLine(boxLeft-8, itemSubY+2, boxLeft-2, itemSubY+2)
+			canvas.DrawLine(boxLeft-2, itemSubY+2, boxLeft-5, itemSubY-1)
+			canvas.DrawLine(boxLeft-2, itemSubY+2, boxLeft-5, itemSubY+5)
 
 			// Right arrow
-			canvas.DrawLine(boxRight+2, itemY+4, boxRight+8, itemY+4)
-			canvas.DrawLine(boxRight+2, itemY+4, boxRight+5, itemY+1)
-			canvas.DrawLine(boxRight+2, itemY+4, boxRight+5, itemY+7)
+			canvas.DrawLine(boxRight+2, itemSubY+2, boxRight+8, itemSubY+2)
+			canvas.DrawLine(boxRight+2, itemSubY+2, boxRight+5, itemSubY-1)
+			canvas.DrawLine(boxRight+2, itemSubY+2, boxRight+5, itemSubY+5)
 		} else {
 			// Draw small circle for unselected items
-			canvas.DrawCircleOutline(subW/2, itemY+4, 4)
+			canvas.DrawCircleOutline(subW/2, itemSubY+2, 4)
 		}
 	}
 
@@ -76,8 +80,8 @@ func (ui *TcellUI) renderMenu() {
 			// Title area - gold color
 			if subY >= littleY-4 && subY < boxesY+16 {
 				style = styleTitle
-			} else if subY >= menuY-4 && subY < menuY+menuItemHeight*3+8 {
-				// Menu area
+			} else if cellY >= menuTextY-1 && cellY <= menuTextY+len(ui.menuItems)*menuItemSpacing {
+				// Menu area - use cell coordinates for text alignment
 				style = styleMenuSel
 			} else {
 				style = styleBorder
@@ -94,9 +98,8 @@ func (ui *TcellUI) renderMenu() {
 	ui.drawString(w/2-len(header)/2, 0, header, styleTitle)
 
 	// Menu items as text (since they need to be readable)
-	menuTextY := h/2 + 2
 	for i, item := range ui.menuItems {
-		y := menuTextY + i*2
+		y := menuTextY + i*menuItemSpacing
 		if i == ui.menuIndex {
 			itemText := "> " + item + " <"
 			ui.drawString(w/2-len(itemText)/2, y, itemText, styleMenuSel)
@@ -107,5 +110,9 @@ func (ui *TcellUI) renderMenu() {
 
 	// Controls at bottom
 	controls := "Arrow Keys: Navigate  |  Enter: Select  |  Q: Quit"
-	ui.drawString(w/2-len(controls)/2, h-1, controls, styleInfo)
+	ui.drawString(w/2-len(controls)/2, h-3, controls, styleInfo)
+
+	// Branding footer with keyboard shortcuts
+	branding := "Made with <3 by [K]artoza | [D]onate! | [G]itHub"
+	ui.drawString(w/2-len(branding)/2, h-1, branding, styleInfo)
 }

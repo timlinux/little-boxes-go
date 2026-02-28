@@ -368,3 +368,27 @@ HomeBaseHeight:      80   // pixels
 - Web frontend using React + Chakra UI
 - REST API backend with session management
 - Statistics tracking and persistence
+
+## Branding Requirements
+
+### BR-016: Kartoza Branding
+The following branding footer must appear throughout the application and documentation:
+
+**Format:** "Made with 💗 by Kartoza | Donate! | GitHub"
+
+**Required Locations:**
+1. **README.md** - At the bottom of the file
+2. **TUI Main Menu** - At the bottom of the menu screen
+3. **mkdocs Landing Page** (docs/index.md) - At the bottom of the page
+4. **mkdocs Footer** - On all documentation pages via mkdocs.yml copyright
+5. **Settings Panel** - At the bottom (if/when a settings panel is implemented)
+
+**Link Targets:**
+- "Kartoza" links to: https://kartoza.com
+- "Donate!" links to: https://github.com/sponsors/timlinux
+- "GitHub" links to: https://github.com/timlinux/little-boxes-go
+
+**TUI Keyboard Shortcuts (Main Menu):**
+- `K` - Opens Kartoza website in default browser
+- `D` - Opens GitHub Sponsors donation page in default browser
+- `G` - Opens GitHub repository in default browser
